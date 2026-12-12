@@ -118,13 +118,22 @@ export async function registerTeam(req, res, next) {
 
 export async function login(req, res, next) {
   try {
-    const { email, password } = req.body || {};
-    if (!isValidEmail(email) || !isNonEmptyString(password, 1)) {
+    const rawEmail = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+
+    if (!isValidEmail(rawEmail) || !isNonEmptyString(password, 1)) {
       return res.status(400).json({ error: 'Email and password are required.' });
     }
 
-    const user = await db.users.findByEmail(email);
+    const user = await db.users.findByEmail(rawEmail);
     if (!user) {
+      const memberTeam = await db.teams.findByMemberEmail(rawEmail);
+      if (memberTeam) {
+        return res.status(401).json({
+          error:
+            "This email is registered as a team member. Please sign in with your Team Lead's email address."
+        });
+      }
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
@@ -134,8 +143,9 @@ export async function login(req, res, next) {
     }
 
     const team = user.teamId ? await db.teams.findById(user.teamId) : null;
+    const submission = team ? await db.submissions.findByTeamId(team._id) : null;
     const token = signToken(user);
-    return res.json({ token, user: publicUser(user), team });
+    return res.json({ token, user: publicUser(user), team, submission });
   } catch (err) {
     next(err);
   }

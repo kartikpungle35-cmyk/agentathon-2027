@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { user, loading: authLoading, login } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -13,12 +13,16 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  if (!authLoading && user) {
+    return <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace />;
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      const data = await login({ email, password });
+      const data = await login({ email: email.trim(), password });
       if (data.user?.role === 'admin') {
         navigate('/admin');
       } else {
@@ -52,12 +56,18 @@ export default function LoginPage() {
               <input
                 id="loginEmail"
                 type="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 className="brutal-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="leader@university.edu"
                 required
               />
+              <small className="font-mono" style={{ fontSize: '11px', color: 'var(--muted-light)' }}>
+                Participants: sign in using the Team Lead email registered in Phase 00.
+              </small>
             </div>
 
             <div className="field-group">
@@ -66,6 +76,7 @@ export default function LoginPage() {
                 <input
                   id="loginPassword"
                   type={showPw ? 'text' : 'password'}
+                  autoComplete="current-password"
                   className="brutal-input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

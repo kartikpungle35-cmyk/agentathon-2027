@@ -24,11 +24,13 @@ export function AuthProvider({ children }) {
       setTeam(data.team);
       setSubmission(data.submission);
       return data;
-    } catch {
-      setStoredToken('');
-      setUser(null);
-      setTeam(null);
-      setSubmission(null);
+    } catch (err) {
+      if (err?.status === 401) {
+        setStoredToken('');
+        setUser(null);
+        setTeam(null);
+        setSubmission(null);
+      }
       return null;
     } finally {
       setLoading(false);
@@ -44,7 +46,7 @@ export function AuthProvider({ children }) {
     setStoredToken(data.token);
     setUser(data.user);
     setTeam(data.team || null);
-    await refreshProfile();
+    setSubmission(data.submission || null);
     return data;
   };
 

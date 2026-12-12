@@ -53,10 +53,10 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api', async (_req, res, next) => {
   try {
     const status = await connectDB();
-    if (status.mode === 'unconfigured') {
+    if (status.mode === 'unconfigured' || (isStrictProduction() && !isMongoConnected())) {
       return res.status(503).json({
         error:
-          'Database not configured. Add MONGODB_URI in Vercel Environment Variables (and allow 0.0.0.0/0 in MongoDB Atlas Network Access), then redeploy.',
+          'Database not configured or temporarily disconnected. Verify MONGODB_URI in Vercel Environment Variables (and allow 0.0.0.0/0 in MongoDB Atlas Network Access), then retry.',
         details: status.error || getDbError()
       });
     }

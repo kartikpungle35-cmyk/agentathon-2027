@@ -1,6 +1,24 @@
 import mongoose from 'mongoose';
-import { isMongoConnected } from '../config/db.js';
-import { readStore, writeStore, newId } from '../config/localStore.js';
+import { isMongoConnected, isStrictProduction } from '../config/db.js';
+import { readStore as rawReadStore, writeStore as rawWriteStore, newId } from '../config/localStore.js';
+
+function assertLocalFallbackAllowed() {
+  if (isStrictProduction()) {
+    const err = new Error('Database temporarily disconnected. Please retry in a moment.');
+    err.status = 503;
+    throw err;
+  }
+}
+
+function readStore() {
+  assertLocalFallbackAllowed();
+  return rawReadStore();
+}
+
+function writeStore(data) {
+  assertLocalFallbackAllowed();
+  return rawWriteStore(data);
+}
 import User from '../models/User.js';
 import Team from '../models/Team.js';
 import Submission from '../models/Submission.js';
@@ -114,6 +132,18 @@ export const db = {
       }
       const store = readStore();
       return store.teams.find((t) => t.teamCode === teamCode) || null;
+    },
+    async findByMemberEmail(email) {
+      const normalized = email.trim().toLowerCase();
+      if (isMongoConnected()) {
+        return normalizeDoc(await Team.findOne({ 'members.email': normalized }));
+      }
+      const store = readStore();
+      return (
+        store.teams.find(
+          (t) => Array.isArray(t.members) && t.members.some((m) => m.email === normalized)
+        ) || null
+      );
     },
     async listAll() {
       if (isMongoConnected()) {

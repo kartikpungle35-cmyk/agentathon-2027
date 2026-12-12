@@ -1,8 +1,11 @@
 import jwt from 'jsonwebtoken';
 import { db } from '../repositories/dataLayer.js';
 
+function getJwtSecret() {
+  return process.env.JWT_SECRET || 'agentathon_2027_dev_jwt_secret_change_in_prod';
+}
+
 export function signToken(user) {
-  const secret = process.env.JWT_SECRET || 'agentathon_2027_dev_jwt_secret_change_in_prod';
   return jwt.sign(
     {
       sub: user._id,
@@ -10,7 +13,7 @@ export function signToken(user) {
       email: user.email,
       teamId: user.teamId || null
     },
-    secret,
+    getJwtSecret(),
     { expiresIn: '7d' }
   );
 }
@@ -22,16 +25,22 @@ export async function protect(req, res, next) {
       return res.status(401).json({ error: 'Authentication required.' });
     }
     const token = authHeader.slice(7).trim();
-    const secret = process.env.JWT_SECRET || 'agentathon_2027_dev_jwt_secret_change_in_prod';
-    const decoded = jwt.verify(token, secret);
+
+    let decoded;
+    try {
+      decoded = jwt.verify(token, getJwtSecret());
+    } catch {
+      return res.status(401).json({ error: 'Invalid or expired session token.' });
+    }
+
     const user = await db.users.findById(decoded.sub);
     if (!user) {
       return res.status(401).json({ error: 'Account no longer exists.' });
     }
     req.user = user;
     next();
-  } catch {
-    return res.status(401).json({ error: 'Invalid or expired session token.' });
+  } catch (err) {
+    next(err);
   }
 }
 

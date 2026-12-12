@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 let connectPromise = null;
 let localFallbackActive = false;
 let lastDbError = '';
+let disconnectHookAttached = false;
 
 export function isStrictProduction() {
   return process.env.VERCEL === '1' || process.env.STRICT_DB === 'true';
@@ -37,6 +38,13 @@ export async function connectDB() {
     return { mode: 'local-fallback' };
   }
 
+  if (!disconnectHookAttached) {
+    disconnectHookAttached = true;
+    mongoose.connection.on('disconnected', () => {
+      connectPromise = null;
+    });
+  }
+
   if (!connectPromise) {
     connectPromise = mongoose
       .connect(uri, {
@@ -44,6 +52,7 @@ export async function connectDB() {
         bufferCommands: false
       })
       .then(() => {
+        connectPromise = null;
         lastDbError = '';
         localFallbackActive = false;
         console.log('[DB] Connected to MongoDB.');
