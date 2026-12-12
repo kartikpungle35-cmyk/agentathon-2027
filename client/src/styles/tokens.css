@@ -1,0 +1,46 @@
+:root {
+  /* Core Palette — Experimental Brutalism */
+  --black: #0D0D0D;
+  --black-jet: #111111;
+  --black-surface: #161616;
+  --black-elevated: #1D1D1D;
+  --orange: #FF6038;
+  --orange-hover: #FF7552;
+  --orange-dim: rgba(255, 96, 56, 0.16);
+  --paper: #F4F0E8;
+  --paper-alt: #EBE6DB;
+  --concrete: #D7D5CE;
+  --muted-light: #A5A19A;
+  --muted-dark: #4A4843;
+
+  /* Status Colors */
+  --offline-bg: #143628;
+  --offline-text: #7EE0B5;
+  --offline-border: #255E47;
+  --danger: #FF4D4D;
+  --success: #5FD69B;
+
+  /* Architectural Borders */
+  --line-dark: rgba(244, 240, 232, 0.16);
+  --line-dark-strong: rgba(244, 240, 232, 0.3);
+  --line-light: rgba(17, 17, 17, 0.24);
+  --line-light-strong: rgba(17, 17, 17, 0.85);
+
+  /* Typography */
+  --font-display: 'Archivo Black', 'Space Grotesk', sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --container-max: 1400px;
+  --nav-height: 66px;
+  --radius-none: 0px;
+  --radius-badge: 2px;
+
+  /* Motion */
+  --ease-brutal: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms;
+  --t-med: 320ms;
+  --t-slow: 600ms;
+}

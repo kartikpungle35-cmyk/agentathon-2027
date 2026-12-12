@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment & secrets (NEVER commit these to GitHub)
+.env
+.env.local
+server/.env
+
+# Local JSON fallback storage (used only on your PC when MongoDB is off)
+server/data/
+
+# Build & tool caches
+client/dist/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
