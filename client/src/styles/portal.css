@@ -1,5 +1,6 @@
 /* =========================================================
    FUNCTIONAL SCREENS (PORTAL, AUTH, SHORTLIST, RESULTS, ADMIN)
+   ASTRA Cyber-Mecha Glassmorphism Theme
    ========================================================= */
 .portal-page {
   min-height: calc(100vh - var(--nav-height) - 180px);
@@ -7,12 +8,17 @@
 }
 
 .portal-page-paper {
-  background-color: var(--paper);
+  background:
+    radial-gradient(50% 45% at 88% 8%, rgba(47, 139, 255, 0.12), transparent 65%),
+    linear-gradient(160deg, #F4F9FF 0%, #E3EFFB 100%);
   color: var(--black-jet);
 }
 
 .portal-page-black {
-  background-color: var(--black);
+  background:
+    radial-gradient(55% 45% at 86% 12%, rgba(47, 139, 255, 0.18), transparent 68%),
+    radial-gradient(40% 40% at 10% 85%, rgba(155, 116, 255, 0.12), transparent 65%),
+    #071224;
   color: var(--paper);
 }
 
@@ -32,15 +38,21 @@
 }
 
 .portal-card {
-  background-color: var(--black-surface);
-  border: 1px solid var(--line-dark);
+  background: rgba(13, 30, 62, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(110, 185, 255, 0.24);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(3, 10, 26, 0.36);
   padding: clamp(20px, 3vw, 30px);
 }
 
 .portal-card-paper {
-  background-color: var(--paper);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
   color: var(--black-jet);
-  border: 1px solid var(--black-jet);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(20, 62, 128, 0.10);
   padding: clamp(20px, 3vw, 30px);
 }
 
@@ -84,19 +96,21 @@
 .paper-select,
 .paper-textarea {
   width: 100%;
-  background-color: #fffdf8;
+  background-color: rgba(255, 255, 255, 0.94);
   color: var(--black-jet);
-  border: 1px solid var(--black-jet);
-  padding: 11px 13px;
+  border: 1px solid rgba(24, 72, 140, 0.24);
+  border-radius: 10px;
+  padding: 11px 14px;
   font-size: 14px;
+  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
 }
 
 .paper-input:focus,
 .paper-select:focus,
 .paper-textarea:focus {
   outline: none;
-  border-color: var(--orange);
-  box-shadow: inset 0 0 0 1px var(--orange);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 139, 255, 0.16);
 }
 
 .paper-textarea {
@@ -108,39 +122,42 @@
   padding: 13px 16px;
   font-size: 13.5px;
   border: 1px solid;
+  border-radius: 12px;
   margin-bottom: 18px;
 }
 
 .alert-error {
-  background-color: rgba(255, 77, 77, 0.12);
-  border-color: var(--danger);
-  color: #ff9c9c;
+  background-color: rgba(255, 93, 115, 0.12);
+  border-color: rgba(255, 93, 115, 0.55);
+  color: #ffb2bd;
 }
 
 .portal-page-paper .alert-error {
-  color: #9e1212;
-  background-color: rgba(255, 77, 77, 0.09);
+  color: #9e1227;
+  background-color: rgba(255, 93, 115, 0.09);
 }
 
 .alert-success {
-  background-color: rgba(95, 214, 155, 0.12);
-  border-color: var(--success);
+  background-color: rgba(69, 220, 168, 0.12);
+  border-color: rgba(69, 220, 168, 0.55);
   color: var(--success);
 }
 
 .portal-page-paper .alert-success {
-  color: #135a36;
-  background-color: rgba(95, 214, 155, 0.14);
+  color: #0e6045;
+  background-color: rgba(69, 220, 168, 0.14);
 }
 
 .alert-info {
-  background-color: rgba(255, 96, 56, 0.1);
-  border-color: var(--orange);
+  background-color: rgba(47, 139, 255, 0.12);
+  border-color: rgba(88, 200, 255, 0.4);
   color: var(--paper);
 }
 
 .portal-page-paper .alert-info {
   color: var(--black-jet);
+  background: rgba(226, 240, 255, 0.72);
+  border-color: rgba(47, 139, 255, 0.28);
 }
 
 /* Dashboard Grids */
@@ -159,16 +176,19 @@
 }
 
 .kpi-tile {
-  background-color: var(--black-surface);
-  border: 1px solid var(--line-dark);
+  background: rgba(13, 30, 62, 0.74);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(110, 185, 255, 0.24);
+  border-radius: 14px;
   padding: 18px 20px;
 }
 
 .kpi-num {
   font-family: var(--font-display);
   font-size: 34px;
+  font-weight: 700;
   line-height: 1;
-  color: var(--orange);
+  color: var(--cyan);
   margin-bottom: 6px;
 }
 
@@ -186,26 +206,34 @@
   flex-wrap: wrap;
   border-bottom: 1px solid var(--line-dark);
   margin-bottom: 24px;
-  gap: 4px;
+  gap: 8px;
+  padding-bottom: 12px;
 }
 
 .brutal-tab {
-  background: none;
-  border: 1px solid transparent;
-  border-bottom: none;
-  color: var(--muted-light);
-  padding: 11px 18px;
-  font-family: var(--font-mono);
+  background: rgba(13, 30, 62, 0.55);
+  border: 1px solid rgba(110, 185, 255, 0.22);
+  border-radius: 999px;
+  color: var(--concrete);
+  padding: 9px 18px;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+  transition: all var(--t-fast) ease;
+}
+
+.brutal-tab:hover {
+  border-color: var(--cyan);
+  color: #FFFFFF;
 }
 
 .brutal-tab.active {
-  background-color: var(--orange);
-  color: var(--black-jet);
-  border-color: var(--orange);
+  background: linear-gradient(135deg, #52BAFF 0%, #2F8BFF 55%, #1D5CE5 100%);
+  color: #FFFFFF;
+  border-color: rgba(168, 224, 255, 0.65);
+  box-shadow: 0 0 18px rgba(47, 139, 255, 0.35);
 }
 
 /* Tables */
@@ -213,6 +241,9 @@
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: rgba(10, 24, 50, 0.65);
+  backdrop-filter: blur(12px);
 }
 
 .data-table {
@@ -230,17 +261,18 @@
 }
 
 .data-table thead th {
-  background-color: var(--black-elevated);
+  background-color: rgba(20, 44, 84, 0.85);
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--orange);
+  color: var(--cyan);
 }
 
 .status-pill {
   display: inline-block;
-  padding: 3px 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -254,8 +286,9 @@
   color: var(--concrete);
 }
 .status-submitted {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(47, 139, 255, 0.14);
 }
 .status-shortlisted,
 .status-finalist {
@@ -264,13 +297,13 @@
   color: var(--offline-text);
 }
 .status-winner {
-  border-color: var(--orange);
-  background-color: var(--orange);
-  color: var(--black-jet);
+  border-color: rgba(168, 224, 255, 0.7);
+  background: linear-gradient(135deg, #52BAFF 0%, #2F8BFF 100%);
+  color: #FFFFFF;
 }
 .status-rejected {
   border-color: var(--danger);
-  color: #ff9898;
+  color: #ff9eb0;
 }
 
 /* Toggle Switches */
@@ -288,7 +321,9 @@
   gap: 12px;
   padding: 15px 16px;
   border: 1px solid var(--line-dark);
-  background-color: var(--black-surface);
+  border-radius: 14px;
+  background: rgba(13, 30, 62, 0.72);
+  backdrop-filter: blur(12px);
 }
 
 .member-row {

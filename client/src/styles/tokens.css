@@ -1,42 +1,56 @@
 :root {
-  /* Core Palette — Experimental Brutalism */
-  --black: #0D0D0D;
-  --black-jet: #111111;
-  --black-surface: #161616;
-  --black-elevated: #1D1D1D;
-  --orange: #FF6038;
-  --orange-hover: #FF7552;
-  --orange-dim: rgba(255, 96, 56, 0.16);
-  --paper: #F4F0E8;
-  --paper-alt: #EBE6DB;
-  --concrete: #D7D5CE;
-  --muted-light: #A5A19A;
-  --muted-dark: #4A4843;
+  /* Core Palette — ASTRA Cyber-Mecha Glassmorphism */
+  --black: #071224;
+  --black-jet: #0D1B33;
+  --black-surface: rgba(15, 34, 66, 0.72);
+  --black-elevated: rgba(24, 50, 92, 0.86);
+
+  /* Electric Cyber Blue, Cyan, Violet & Coral Accents */
+  --blue: #2F8BFF;
+  --blue-deep: #1A62E8;
+  --cyan: #58C8FF;
+  --violet: #9B74FF;
+  --coral: #E68A6C;
+
+  /* Compatibility aliases so existing portals inherit the cyber-blue theme */
+  --orange: #2F8BFF;
+  --orange-hover: #58AFFF;
+  --orange-dim: rgba(47, 139, 255, 0.18);
+
+  /* Ice-Frost Light Surface */
+  --paper: #EEF5FC;
+  --paper-alt: #E2EEF9;
+  --concrete: #A8C0DC;
+  --muted-light: #89A5C7;
+  --muted-dark: #455B7A;
 
   /* Status Colors */
-  --offline-bg: #143628;
-  --offline-text: #7EE0B5;
-  --offline-border: #255E47;
-  --danger: #FF4D4D;
-  --success: #5FD69B;
+  --offline-bg: rgba(20, 82, 72, 0.42);
+  --offline-text: #7BEED0;
+  --offline-border: rgba(82, 224, 186, 0.45);
+  --danger: #FF5D73;
+  --success: #45DCA8;
 
-  /* Architectural Borders */
-  --line-dark: rgba(244, 240, 232, 0.16);
-  --line-dark-strong: rgba(244, 240, 232, 0.3);
-  --line-light: rgba(17, 17, 17, 0.24);
-  --line-light-strong: rgba(17, 17, 17, 0.85);
+  /* Frosted Glass Borders */
+  --line-dark: rgba(110, 185, 255, 0.22);
+  --line-dark-strong: rgba(120, 200, 255, 0.42);
+  --line-light: rgba(24, 72, 140, 0.16);
+  --line-light-strong: rgba(24, 72, 140, 0.34);
 
   /* Typography */
-  --font-display: 'Archivo Black', 'Space Grotesk', sans-serif;
+  --font-display: 'Space Grotesk', 'Barlow Condensed', 'Archivo Black', sans-serif;
+  --font-display-comic: 'Barlow Condensed', Impact, sans-serif;
   --font-heading: 'Space Grotesk', 'Inter', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Layout */
+  /* Layout & Radii */
   --container-max: 1400px;
-  --nav-height: 66px;
-  --radius-none: 0px;
-  --radius-badge: 2px;
+  --nav-height: 81px;
+  --radius-none: 10px;
+  --radius-badge: 999px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
 
   /* Motion */
   --ease-brutal: cubic-bezier(0.16, 1, 0.3, 1);

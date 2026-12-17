@@ -88,7 +88,7 @@ export default function RegisterPage() {
         <div className="auth-shell">
           <div className="portal-header">
             <div>
-              <span className="eyebrow">PHASE 00 / TEAM REGISTRATION</span>
+              <span className="eyebrow">TEAM REGISTRATION</span>
               <h1 className="section-title-display" style={{ marginBottom: 0 }}>
                 REGISTER YOUR TEAM.
               </h1>

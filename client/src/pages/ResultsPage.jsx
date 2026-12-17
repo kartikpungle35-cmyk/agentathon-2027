@@ -62,10 +62,12 @@ export default function ResultsPage() {
                     <article
                       key={w._id}
                       style={{
-                        backgroundColor: 'var(--orange)',
-                        color: 'var(--black-jet)',
+                        background: 'linear-gradient(135deg, #52BAFF 0%, #2F8BFF 55%, #1D5CE5 100%)',
+                        color: '#FFFFFF',
                         padding: '24px',
-                        border: '2px solid var(--black-jet)'
+                        borderRadius: '16px',
+                        border: '1px solid rgba(168, 224, 255, 0.7)',
+                        boxShadow: '0 14px 32px rgba(47, 139, 255, 0.25)'
                       }}
                     >
                       <div className="font-mono" style={{ fontSize: '11px', fontWeight: 700, marginBottom: '8px' }}>

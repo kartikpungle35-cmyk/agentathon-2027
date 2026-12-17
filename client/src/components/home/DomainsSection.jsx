@@ -1,54 +1,84 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import {
+  Building2,
+  Globe2,
+  GraduationCap,
+  Sprout,
+  Stethoscope,
+  TrendingUp,
+  X
+} from 'lucide-react';
 import { DOMAINS } from '../../config/eventConfig';
 import { useReveal } from '../../hooks/useReveal';
 import { assetUrl } from '../../utils/assetPath';
+
+const DOMAIN_ICONS = {
+  healthcare: Stethoscope,
+  education: GraduationCap,
+  agriculture: Sprout,
+  finance: TrendingUp,
+  'smart-cities': Building2,
+  environment: Globe2
+};
 
 export default function DomainsSection() {
   const [selectedDomain, setSelectedDomain] = useState(null);
   const revealRef = useReveal();
 
   return (
-    <section className="section-black domains-section" id="domains" ref={revealRef} data-reveal="">
+    <section className="astra-domains" id="domains" ref={revealRef} data-reveal="">
       <div className="container">
-        <div className="domains-layout">
+        <div className="astra-domains-layout">
           <div>
-            <span className="eyebrow">04 — DOMAINS</span>
-            <h2 className="section-title-display" style={{ color: 'var(--paper)' }}>
+            <span className="astra-glass-pill">DOMAINS</span>
+            <h2 className="astra-section-heading">
               ONE TECHNOLOGY.
               <br />
-              INFINITE DOMAINS.
+              <span className="astra-blue-grad">INFINITE DOMAINS.</span>
             </h2>
-            <p style={{ color: 'var(--concrete)', fontSize: '14px', margin: '0 0 18px', maxWidth: '300px' }}>
+            <p style={{ color: 'var(--concrete)', fontSize: '14.5px', margin: '14px 0 24px', maxWidth: '300px' }}>
               Explore diverse domains where AI agents can create impact.
             </p>
             <button
               type="button"
-              className="inline-action-link"
+              className="astra-cta-pill"
               onClick={() => setSelectedDomain(DOMAINS[0])}
             >
-              Explore Domains →
+              <span>Explore Domains</span>
+              <span aria-hidden="true">→</span>
             </button>
           </div>
 
-          <div className="domains-grid">
-            {DOMAINS.map((domain) => (
-              <button
-                key={domain.id}
-                type="button"
-                className="domain-card"
-                onClick={() => setSelectedDomain(domain)}
-              >
-                <div className="domain-card-head">
-                  <div className="domain-card-num">{domain.num}</div>
-                  <div className="domain-card-title">{domain.name}</div>
-                </div>
-                <div className="domain-card-media">
-                  <img src={assetUrl(domain.imageFile)} alt={`${domain.name} AI Agent track`} loading="lazy" />
-                </div>
-              </button>
-            ))}
+          <div className="astra-domains-grid">
+            {DOMAINS.map((domain) => {
+              const IconComp = DOMAIN_ICONS[domain.id] || Globe2;
+              return (
+                <button
+                  key={domain.id}
+                  type="button"
+                  className="astra-domain-card"
+                  onClick={() => setSelectedDomain(domain)}
+                >
+                  <div>
+                    <div className="astra-domain-num">{domain.num}</div>
+                    <div className="astra-domain-name">{domain.name}</div>
+                  </div>
+
+                  <div className="astra-domain-icon" aria-hidden="true">
+                    <IconComp size={42} strokeWidth={1.55} />
+                  </div>
+
+                  <div className="astra-domain-photo">
+                    <img
+                      src={assetUrl(domain.imageFile)}
+                      alt={`${domain.name} AI Agent track`}
+                      loading="lazy"
+                    />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -65,7 +95,7 @@ export default function DomainsSection() {
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
             <div className="modal-head">
               <div>
-                <div className="font-mono" style={{ fontSize: '11px', color: 'var(--orange)' }}>
+                <div className="font-mono" style={{ fontSize: '11px', color: 'var(--cyan)' }}>
                   TRACK {selectedDomain.num} / DOMAIN BRIEFING
                 </div>
                 <h3 id="domain-modal-title" className="font-display" style={{ margin: '4px 0 0', fontSize: '24px' }}>
@@ -77,9 +107,10 @@ export default function DomainsSection() {
                 aria-label="Close modal"
                 onClick={() => setSelectedDomain(null)}
                 style={{
-                  background: 'none',
-                  border: '1px solid rgba(244,240,232,0.35)',
-                  color: 'var(--paper)',
+                  background: 'rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(130,195,255,0.4)',
+                  borderRadius: '999px',
+                  color: '#FFFFFF',
                   padding: '6px'
                 }}
               >
@@ -101,21 +132,22 @@ export default function DomainsSection() {
                 ))}
               </div>
 
-              <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '0 0 14px' }}>
+              <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '0 0 14px', color: '#0D1B33' }}>
                 <strong>Agent Opportunity:</strong> {selectedDomain.focus}
               </p>
               <div
                 style={{
                   padding: '14px',
-                  border: '1px solid var(--black-jet)',
-                  backgroundColor: 'var(--paper-alt)',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(24, 72, 140, 0.2)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.85)',
                   marginBottom: '16px'
                 }}
               >
-                <div className="font-mono" style={{ fontSize: '11px', fontWeight: 600, marginBottom: '6px' }}>
+                <div className="font-mono" style={{ fontSize: '11px', fontWeight: 600, marginBottom: '6px', color: '#1668E3' }}>
                   AUTONOMOUS AGENT LOOP EXAMPLE
                 </div>
-                <div style={{ fontSize: '13.5px' }}>{selectedDomain.exampleWorkflow}</div>
+                <div style={{ fontSize: '13.5px', color: '#1D3354' }}>{selectedDomain.exampleWorkflow}</div>
               </div>
 
               <div style={{ marginBottom: '20px' }}>

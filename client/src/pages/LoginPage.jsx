@@ -66,7 +66,7 @@ export default function LoginPage() {
                 required
               />
               <small className="font-mono" style={{ fontSize: '11px', color: 'var(--muted-light)' }}>
-                Participants: sign in using the Team Lead email registered in Phase 00.
+                Participants: sign in using the Team Lead email registered during Team Registration.
               </small>
             </div>
 
@@ -80,6 +80,7 @@ export default function LoginPage() {
                   className="brutal-input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  style={{ borderRadius: '10px 0 0 10px' }}
                   required
                 />
                 <button
@@ -91,6 +92,7 @@ export default function LoginPage() {
                     color: 'var(--paper)',
                     border: '1px solid var(--line-dark-strong)',
                     borderLeft: 'none',
+                    borderRadius: '0 10px 10px 0',
                     paddingInline: '12px'
                   }}
                 >

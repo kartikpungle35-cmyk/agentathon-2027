@@ -44,7 +44,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
 
@@ -53,7 +53,7 @@ button {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(20px, 3.2vw, 44px);
+  padding-inline: clamp(20px, 3.4vw, 52px);
 }
 
 /* Typography Primitives */
@@ -61,7 +61,7 @@ button {
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  line-height: 0.96;
+  line-height: 0.98;
 }
 
 .font-heading {
@@ -74,38 +74,58 @@ button {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(110, 185, 255, 0.34);
+  background: rgba(16, 38, 72, 0.62);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--cyan);
   margin: 0 0 14px;
-  display: block;
+}
+
+.section-paper .eyebrow,
+.portal-page-paper .eyebrow {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(28, 78, 150, 0.22);
+  color: #164886;
+  box-shadow: 0 4px 14px rgba(24, 68, 132, 0.08);
 }
 
 .eyebrow-dark {
+  background: rgba(13, 27, 51, 0.12);
+  border-color: rgba(13, 27, 51, 0.22);
   color: var(--black-jet);
 }
 
-/* Brutalist Buttons */
+/* Cyber-Glass Pill Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 22px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  padding: 13px 24px;
+  font-family: var(--font-heading);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 1px solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-pill);
   transition:
-    background-color var(--t-fast) ease,
+    background var(--t-fast) ease,
     color var(--t-fast) ease,
     border-color var(--t-fast) ease,
+    box-shadow var(--t-fast) ease,
     transform var(--t-fast) var(--ease-brutal);
   white-space: nowrap;
 }
@@ -116,53 +136,66 @@ button {
 }
 
 .btn-orange {
-  background-color: var(--orange);
-  color: var(--black-jet);
-  border-color: var(--orange);
+  background: linear-gradient(135deg, #52BAFF 0%, #2F8BFF 52%, #1D5CE5 100%);
+  color: #FFFFFF;
+  border-color: rgba(168, 224, 255, 0.65);
+  box-shadow:
+    0 0 22px rgba(47, 139, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-orange:hover:not(:disabled) {
-  background-color: var(--orange-hover);
-  border-color: var(--orange-hover);
+  background: linear-gradient(135deg, #6CC7FF 0%, #4498FF 52%, #2B6BFF 100%);
+  border-color: rgba(205, 238, 255, 0.9);
+  box-shadow:
+    0 0 28px rgba(88, 200, 255, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
   transform: translateY(-1px);
 }
 
 .btn-outline-light {
-  background-color: rgba(17, 17, 17, 0.72);
+  background: rgba(18, 42, 78, 0.55);
+  backdrop-filter: blur(10px);
   color: var(--paper);
-  border-color: var(--line-dark-strong);
+  border-color: rgba(145, 205, 255, 0.36);
 }
 
 .btn-outline-light:hover:not(:disabled) {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--cyan);
+  background: rgba(34, 72, 130, 0.72);
+  color: #FFFFFF;
+  box-shadow: 0 0 18px rgba(88, 200, 255, 0.25);
 }
 
 .btn-black {
-  background-color: var(--black-jet);
-  color: var(--paper);
-  border-color: var(--black-jet);
+  background: linear-gradient(135deg, #102446 0%, #09172E 100%);
+  color: #FFFFFF;
+  border-color: rgba(120, 195, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(7, 18, 36, 0.22);
 }
 
 .btn-black:hover:not(:disabled) {
-  background-color: #242424;
+  background: linear-gradient(135deg, #1A3B70 0%, #0E2347 100%);
+  border-color: var(--cyan);
   transform: translateY(-1px);
 }
 
 .btn-outline-dark {
-  background-color: transparent;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(8px);
   color: var(--black-jet);
-  border-color: var(--black-jet);
+  border-color: rgba(24, 72, 140, 0.28);
 }
 
 .btn-outline-dark:hover:not(:disabled) {
-  background-color: var(--black-jet);
-  color: var(--paper);
+  background: var(--black-jet);
+  border-color: var(--black-jet);
+  color: #FFFFFF;
 }
 
 .btn-sm {
-  padding: 9px 15px;
-  font-size: 11px;
+  padding: 9px 18px;
+  font-size: 12px;
 }
 
 /* Badges & Editable Placeholders */
@@ -170,7 +203,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -180,8 +213,9 @@ button {
 }
 
 .badge-online {
-  background-color: var(--orange);
-  color: var(--black-jet);
+  background: rgba(47, 139, 255, 0.22);
+  color: #9EE2FF;
+  border: 1px solid rgba(88, 200, 255, 0.45);
 }
 
 .badge-offline {
@@ -194,17 +228,18 @@ button {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
-  padding: 2px 7px;
-  border: 1px dashed rgba(255, 96, 56, 0.65);
-  color: var(--orange);
-  background: rgba(255, 96, 56, 0.07);
+  letter-spacing: 0.03em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 190, 255, 0.3);
+  color: #B4D7FA;
+  background: rgba(18, 42, 78, 0.62);
 }
 
 .placeholder-tag-on-paper {
-  border-color: rgba(17, 17, 17, 0.55);
-  color: var(--black-jet);
-  background: rgba(17, 17, 17, 0.06);
+  border-color: rgba(24, 72, 140, 0.24);
+  color: #1B3F72;
+  background: rgba(255, 255, 255, 0.78);
 }
 
 /* Text link with arrow */
@@ -212,19 +247,30 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-heading);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--orange);
+  letter-spacing: 0.04em;
+  color: var(--cyan);
   background: none;
   border: none;
   padding: 0;
-  transition: gap var(--t-fast) ease;
+  transition: gap var(--t-fast) ease, color var(--t-fast) ease;
 }
 
 .inline-action-link:hover {
   gap: 13px;
+  color: #FFFFFF;
+}
+
+.section-paper .inline-action-link,
+.portal-page-paper .inline-action-link {
+  color: #1A62E8;
+}
+
+.section-paper .inline-action-link:hover,
+.portal-page-paper .inline-action-link:hover {
+  color: #0D1B33;
 }
 
 .sr-only {

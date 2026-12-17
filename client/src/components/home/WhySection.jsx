@@ -1,5 +1,4 @@
 import { useReveal } from '../../hooks/useReveal';
-import { assetUrl } from '../../utils/assetPath';
 
 const PILLARS = [
   {
@@ -16,7 +15,7 @@ const PILLARS = [
     title: 'Explore autonomous workflows.',
     icon: (
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <polygon points="12 2 17 5 17 11 12 14 7 11 7 5" fill="rgba(255,96,56,0.22)" />
+        <polygon points="12 2 17 5 17 11 12 14 7 11 7 5" fill="rgba(88, 200, 255, 0.22)" />
         <polygon points="6.5 12 11.5 15 11.5 21 6.5 24 1.5 21 1.5 15" transform="translate(0,-2)" />
         <polygon points="17.5 12 22.5 15 22.5 21 17.5 24 12.5 21 12.5 15" transform="translate(0,-2)" />
       </svg>
@@ -47,31 +46,26 @@ export default function WhySection() {
   const revealRef = useReveal();
 
   return (
-    <section className="section-black why-section" id="why" ref={revealRef} data-reveal="">
-      <div
-        className="why-diagonal-bg"
-        style={{ backgroundImage: `url(${assetUrl('brutalist-architecture.jpg')})` }}
-        aria-hidden="true"
-      />
+    <section className="astra-why" id="why" ref={revealRef} data-reveal="">
       <div className="container">
-        <div className="why-layout">
+        <div className="astra-why-layout">
           <div>
-            <span className="eyebrow">02 — WHY AGENTATHON?</span>
-            <h2 className="section-title-display" style={{ color: 'var(--paper)' }}>
+            <span className="astra-glass-pill">WHY AGENTATHON?</span>
+            <h2 className="astra-section-heading">
               BEYOND PROMPTS.
               <br />
-              BEYOND APPLICATIONS.
+              <span className="astra-blue-grad">BEYOND APPLICATIONS.</span>
             </h2>
-            <p className="why-sub">
+            <p style={{ margin: '14px 0 0', fontSize: '14.5px', color: 'var(--concrete)', maxWidth: '390px' }}>
               Explore autonomous workflows, solve domain-specific challenges and turn ideas into
               working AI agents.
             </p>
           </div>
 
-          <div className="why-pillars">
+          <div className="astra-why-pillars">
             {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="why-pillar">
-                <div className="why-pillar-icon">{pillar.icon}</div>
+              <div key={pillar.title} className="astra-why-pillar">
+                <div className="astra-why-pillar-icon">{pillar.icon}</div>
                 <p>{pillar.title}</p>
               </div>
             ))}

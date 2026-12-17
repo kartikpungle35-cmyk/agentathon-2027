@@ -9,13 +9,12 @@ export default function PrizesAndEligibilitySection() {
     <section className="section-black" id="eligibility" ref={revealRef} data-reveal="">
       <div className="container">
         <div className="split-band">
-          {/* 09 — PRIZES & RECOGNITION */}
           <div className="split-half split-half-left" id="prizes">
-            <span className="eyebrow">09 — PRIZES &amp; RECOGNITION</span>
-            <h2 className="section-title-display" style={{ color: 'var(--paper)' }}>
+            <span className="eyebrow">PRIZES &amp; RECOGNITION</span>
+            <h2 className="section-title-display" style={{ color: '#FFFFFF' }}>
               RECOGNIZING AGENTS
               <br />
-              THAT ACTUALLY WORK.
+              <span className="astra-blue-grad">THAT ACTUALLY WORK.</span>
             </h2>
 
             <div className="tier-stack">
@@ -43,13 +42,12 @@ export default function PrizesAndEligibilitySection() {
             </div>
           </div>
 
-          {/* 10 — ELIGIBILITY & PARTICIPATION */}
           <div className="split-half split-half-right">
-            <span className="eyebrow">10 — ELIGIBILITY &amp; PARTICIPATION</span>
-            <h2 className="section-title-display" style={{ color: 'var(--paper)' }}>
+            <span className="eyebrow">ELIGIBILITY &amp; PARTICIPATION</span>
+            <h2 className="section-title-display" style={{ color: '#FFFFFF' }}>
               BUILT FOR STUDENT
               <br />
-              SYSTEM BUILDERS.
+              <span className="astra-blue-grad">SYSTEM BUILDERS.</span>
             </h2>
 
             <div className="spec-matrix">

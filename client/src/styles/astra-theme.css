@@ -1,0 +1,1653 @@
+/* =========================================================
+   FIGMA EXACT HOME HEADER & HERO + ASTRA BELOW-THE-FOLD THEME
+   ========================================================= */
+:root {
+  --astra-pad: clamp(20px, 3.8vw, 64px);
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 81px;
+}
+
+/* Shared Display Blue Gradient Text */
+.astra-blue-grad {
+  background: linear-gradient(180deg, #9AE7FF 0%, #4BA9FF 52%, #1E6EFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.astra-light-blue-grad {
+  background: linear-gradient(180deg, #2D93FF 0%, #1668E3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted Section Pills */
+.astra-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(145, 205, 255, 0.36);
+  background: rgba(18, 42, 82, 0.56);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #EBF5FF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.astra-light-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #123668;
+  box-shadow: 0 6px 18px rgba(24, 72, 140, 0.10);
+}
+
+/* Primary Glowing Blue-Violet Halo Pill CTA */
+.astra-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(92, 174, 255, 0.88) 0%,
+    rgba(47, 128, 248, 0.92) 55%,
+    rgba(122, 98, 246, 0.86) 100%
+  );
+  border: 1.5px solid rgba(188, 230, 255, 0.86);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 26px rgba(64, 154, 255, 0.52),
+    0 0 38px rgba(155, 116, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s var(--ease-brutal), box-shadow 0.2s ease;
+}
+
+.astra-cta-pill:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 34px rgba(88, 185, 255, 0.72),
+    0 0 46px rgba(162, 125, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* =========================================================
+   EXACT FIGMA HEADER — GLASSICAL TRANSPARENT (node 1:35)
+   ========================================================= */
+.figma-nav {
+  --nav-pad-l: clamp(20px, 2.8vw, 40px);
+  --nav-pad-r: clamp(20px, 3vw, 42px);
+  --nav-plate-w: clamp(240px, 22vw, 310px);
+  z-index: 70;
+  height: 81px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--nav-pad-r) 0 var(--nav-pad-l);
+  background: linear-gradient(
+    109.315deg,
+    rgba(16, 30, 52, 0.34) 0%,
+    rgba(24, 44, 72, 0.28) 45%,
+    rgba(56, 88, 124, 0.26) 75%,
+    rgba(36, 58, 90, 0.32) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-top: 1px solid rgba(210, 238, 255, 0.2);
+  border-bottom: 1.5px solid rgba(176, 218, 248, 0.36);
+  box-shadow:
+    0 8px 30px rgba(6, 18, 36, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #f4faff;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.figma-nav.figma-nav-over-light {
+  background: linear-gradient(
+    109.315deg,
+    rgba(14, 28, 50, 0.62) 0%,
+    rgba(22, 42, 72, 0.58) 55%,
+    rgba(34, 60, 96, 0.56) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border-bottom-color: rgba(140, 195, 240, 0.42);
+}
+
+.figma-nav-home {
+  position: fixed;
+  inset: 0 0 auto 0;
+}
+
+.figma-nav-inner {
+  position: sticky;
+  top: 0;
+}
+
+.figma-nav.open {
+  background: #0d1d33;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.figma-nav-plate {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: var(--nav-plate-w);
+  height: 82px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.figma-nav-plate img {
+  display: block;
+  width: 100%;
+  height: 82px;
+  max-width: none;
+}
+
+.figma-nav-left {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--nav-plate-w) - var(--nav-pad-l));
+  min-width: calc(var(--nav-plate-w) - var(--nav-pad-l));
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.figma-logo-agentathon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.figma-brand-wordmark {
+  font-family: 'Barlow Condensed', 'Roboto', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(111, 196, 255, 0.55);
+}
+
+.figma-nav-links {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: clamp(680px, 53vw, 840px);
+  margin: 0 auto;
+  padding-inline: clamp(16px, 2.2vw, 36px);
+  gap: clamp(10px, 1.4vw, 32px);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.figma-nav-links a,
+.figma-nav-links button.figma-mobile-btn {
+  position: relative;
+  color: #f4faff;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  white-space: nowrap;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.figma-nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 2px;
+  background: #64b8ed;
+  box-shadow: 0 0 8px rgba(100, 184, 237, 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.26s var(--ease-brutal);
+}
+
+.figma-nav-links a:hover,
+.figma-nav-links a[aria-current='page'] {
+  color: #ffffff;
+}
+
+.figma-nav-links a:hover::after,
+.figma-nav-links a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.figma-mobile-only {
+  display: none;
+}
+
+.figma-nav-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  flex-shrink: 0;
+}
+
+.figma-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(196, 232, 255, 0.68);
+  background-image: linear-gradient(
+    114.404deg,
+    rgba(167, 201, 232, 0.37) 0%,
+    rgba(76, 104, 132, 0.467) 100%
+  );
+  box-shadow:
+    0px 3px 6px 0px rgba(8, 25, 44, 0.31),
+    inset 0px 0px 7px 0px rgba(192, 231, 255, 0.33);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.figma-login-btn:hover {
+  transform: translateY(-1px);
+  border-color: #ffffff;
+}
+
+.figma-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(115, 206, 255, 0.53);
+  background-image: linear-gradient(180deg, #42c7f4 0%, #0876df 100%);
+  box-shadow:
+    0px 3px 3px 0px rgba(8, 25, 44, 0.31),
+    inset 0px 0px 7px 0px rgba(192, 231, 255, 0.33);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.figma-register-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0px 0px 16px rgba(66, 199, 244, 0.6),
+    inset 0px 0px 7px 0px rgba(192, 231, 255, 0.45);
+}
+
+.figma-nav-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(184, 210, 230, 0.4);
+  margin-inline: clamp(4px, 0.7vw, 10px);
+  flex-shrink: 0;
+}
+
+.figma-logo-astra {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.figma-astra-emblem {
+  width: 27px;
+  height: auto;
+  fill: #ffffff;
+  display: block;
+  flex-shrink: 0;
+}
+
+.figma-astra-word {
+  font-family: 'Space Grotesk', 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.figma-menu-btn {
+  display: none;
+  position: relative;
+  z-index: 2;
+  margin-left: 10px;
+  padding: 7px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(196, 232, 255, 0.68);
+  background: rgba(20, 44, 72, 0.65);
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   EXACT FIGMA HERO SECTION (node 1:7, 16:9 1344x756 framing)
+   ========================================================= */
+.figma-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(680px, 56.25vw, 960px);
+  min-height: 680px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-top: 81px;
+  background: linear-gradient(90deg, #0b192d 0%, #102138 30%, #2f527a 56%, #456b93 78%, #284266 100%);
+  border-bottom: 1px solid rgba(130, 195, 255, 0.24);
+}
+
+.figma-hero-bg {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 70px);
+  object-fit: cover;
+  object-position: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.figma-autobot-emblem {
+  position: absolute;
+  right: 2.38%;
+  top: 19.3%;
+  width: 19.05%;
+  aspect-ratio: 256 / 248;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.figma-autobot-emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.figma-optimus {
+  position: absolute;
+  bottom: -0.7%;
+  left: calc(50% + 14.02%);
+  transform: translateX(-50%);
+  width: 55.28%;
+  aspect-ratio: 743 / 533;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.figma-optimus img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.figma-hud-1,
+.figma-hud-2 {
+  position: absolute;
+  border: 2px solid rgba(196, 246, 255, 0.4);
+  box-shadow: 0px 0px 12px 0px rgba(180, 238, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.figma-hud-1 {
+  left: 42.71%;
+  top: 67.06%;
+  width: 66px;
+  height: 52px;
+  padding: 8px 6px;
+  border-top-left-radius: 7px;
+  border-bottom-left-radius: 7px;
+  background-image: linear-gradient(
+    99.83deg,
+    rgba(157, 220, 239, 0.19) 0%,
+    rgba(157, 220, 239, 0.333) 100%
+  );
+}
+
+.figma-hud-2 {
+  left: 47.92%;
+  top: 51.06%;
+  width: 49px;
+  height: 29px;
+  padding: 8px 6px;
+  border-radius: 3px;
+  background-image: linear-gradient(
+    99.4deg,
+    rgba(157, 220, 239, 0.19) 0%,
+    rgba(157, 220, 239, 0.333) 100%
+  );
+}
+
+.figma-hud-bars {
+  width: 15px;
+  height: 3px;
+  background: rgba(212, 250, 255, 0.4);
+  box-shadow:
+    0px 7px 0px 0px rgba(212, 250, 255, 0.27),
+    4px 12px 0px 0px rgba(212, 250, 255, 0.27),
+    0px 24px 0px 0px rgba(212, 250, 255, 0.27);
+}
+
+.figma-hero-copy {
+  position: relative;
+  z-index: 5;
+  margin-left: 5.51%;
+  max-width: 560px;
+  padding-top: 2.2%;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.figma-badge-2027 {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 17px;
+  border-radius: 25px;
+  border: 1px solid rgba(168, 204, 223, 0.5);
+  background: rgba(162, 201, 223, 0.25);
+  box-shadow: inset 0px 0px 5px 0px rgba(210, 238, 255, 0.27);
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #c6f8ff;
+}
+
+.figma-kicker {
+  margin: 23px 0 4px;
+  font-family: 'Roboto', sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(28px, 3.65vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.35px;
+  color: #cdf6ff;
+  text-shadow: 0px 3px 8px #072336;
+}
+
+.figma-h1 {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(60px, 8.63vw, 122px);
+  line-height: 0.84;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  filter: drop-shadow(0px 3px 10px rgba(7, 142, 238, 0.25));
+}
+
+.figma-h1-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.figma-h1-grad {
+  display: inline-block;
+  background-image: linear-gradient(
+    180deg,
+    rgb(176, 252, 255) 0%,
+    rgb(66, 201, 239) 40%,
+    rgb(22, 154, 245) 70%,
+    rgb(4, 121, 230) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}
+
+.figma-h1-dot {
+  display: inline-block;
+  width: 0.198em;
+  height: 0.184em;
+  margin-left: 0.03em;
+  transform: skewX(-11deg) scaleY(0.98);
+  background: linear-gradient(180deg, #1395f7 0%, #0879dd 100%);
+  border: 1px solid rgba(120, 217, 255, 0.5);
+  vertical-align: baseline;
+}
+
+.figma-sub-bold {
+  margin: 22px 0 4px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f4faff;
+}
+
+.figma-sub-desc {
+  margin: 0 0 30px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #e2eaf2;
+}
+
+.figma-cta-register {
+  width: 288px;
+  max-width: 100%;
+  height: 57px;
+  border-radius: 50px;
+  border: 2px solid rgba(165, 227, 255, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 106% 141% at 75% 0%, rgba(96, 228, 255, 0.733) 0%, rgba(96, 228, 255, 0) 56%),
+    radial-gradient(ellipse 133% 141% at 94% 100%, rgba(167, 144, 255, 0.733) 0%, rgba(167, 144, 255, 0) 55%),
+    linear-gradient(118.564deg, rgb(22, 71, 123) 0%, rgb(49, 107, 162) 100%);
+  box-shadow:
+    0px 0px 23px 0px rgba(67, 190, 255, 0.53),
+    inset 0px 0px 0px 6px rgba(160, 220, 255, 0.27),
+    inset 0px 0px 8px 2px #9ee0ff;
+  transition: transform 0.18s var(--ease-brutal), box-shadow 0.22s ease;
+}
+
+.figma-cta-register:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0px 0px 32px 0px rgba(67, 190, 255, 0.78),
+    inset 0px 0px 0px 6px rgba(160, 220, 255, 0.36),
+    inset 0px 0px 10px 2px #b6e9ff;
+}
+
+.figma-cta-register img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.22s ease;
+}
+
+.figma-cta-register:hover img {
+  transform: translateX(4px);
+}
+
+.figma-teamup-btn {
+  position: absolute;
+  bottom: 4.5%;
+  right: 4.76%;
+  width: 170px;
+  height: 50px;
+  border-radius: 50px;
+  border: 1px solid rgba(196, 232, 255, 0.68);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  background-image: linear-gradient(
+    109.472deg,
+    rgba(182, 204, 228, 0.537) 0%,
+    rgba(64, 95, 128, 0.6) 100%
+  );
+  box-shadow:
+    inset 0px 0px 0px 4px rgba(185, 225, 255, 0.19),
+    inset 0px 0px 13px 1px rgba(208, 232, 255, 0.47);
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.figma-teamup-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0px 0px 18px rgba(160, 220, 255, 0.4),
+    inset 0px 0px 0px 4px rgba(185, 225, 255, 0.28),
+    inset 0px 0px 13px 1px rgba(208, 232, 255, 0.65);
+}
+
+/* =========================================================
+   01 — ABOUT AGENTATHON (EXACT FIGMA NODE 1:4 / 1:65)
+   ========================================================= */
+.figma-about {
+  position: relative;
+  width: 100%;
+  min-height: clamp(600px, 44.601vw, 760px);
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #101e2d;
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(36px, 3.035vw, 52px) clamp(24px, 5.434vw, 96px) clamp(44px, 4.65vw, 68px);
+  border-bottom: 1px solid rgba(24, 72, 140, 0.14);
+}
+
+.figma-about-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.figma-about-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 101.3%;
+  max-width: none;
+  object-fit: cover;
+  object-position: right top;
+  display: block;
+}
+
+.figma-about-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 250, 255, 0.251) 0%,
+    rgba(242, 249, 255, 0.4) 37%,
+    rgba(242, 249, 255, 0) 59%
+  );
+}
+
+.figma-about-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.figma-about-pill {
+  margin-left: 1px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 18px;
+  border-radius: 24px;
+  border: 1px solid #ffffff;
+  background: rgba(247, 252, 255, 0.812);
+  box-shadow: 0px 3px 9px 0px rgba(69, 113, 145, 0.278);
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 1.552vw, 22px);
+  line-height: normal;
+  color: #20577f;
+  white-space: nowrap;
+}
+
+.figma-about-h2 {
+  margin: clamp(14px, 1.2vw, 17px) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.figma-about-h2-line1 {
+  display: block;
+  font-size: clamp(34px, 4.277vw, 60.6px);
+  line-height: 0.995;
+  letter-spacing: 0.1045px;
+  color: #101e2e;
+  transform: scaleY(0.96);
+  transform-origin: left center;
+  margin-bottom: -3.4px;
+  white-space: nowrap;
+}
+
+.figma-about-h2-line2 {
+  display: block;
+  font-size: clamp(32px, 4.093vw, 58px);
+  line-height: 0.995;
+  letter-spacing: 0.1px;
+  color: #101e2e;
+  margin-bottom: -3.4px;
+  white-space: nowrap;
+}
+
+.figma-about-h2-line3 {
+  display: inline-block;
+  font-size: clamp(38px, 4.672vw, 66.2px);
+  line-height: 0.996;
+  letter-spacing: 1.1385px;
+  transform: scaleY(0.97);
+  transform-origin: left center;
+  background-image: linear-gradient(99.584deg, rgb(16, 76, 128) 0%, rgb(8, 120, 220) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+  white-space: nowrap;
+}
+
+.figma-about-sub {
+  margin: clamp(14px, 1.34vw, 19px) 0 0;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: clamp(16px, 1.552vw, 22px);
+  line-height: 1.227;
+  color: #101e2d;
+}
+
+.figma-about-sub span {
+  display: block;
+}
+
+.figma-about-cards {
+  margin: clamp(22px, 2.12vw, 30px) 0 0 2px;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 1.623vw, 23px);
+}
+
+.figma-about-card {
+  width: clamp(160px, 12.985vw, 184px);
+  min-height: 192px;
+  padding: 16px 10px 14px;
+  border-radius: 20px;
+  border: 2px solid rgba(248, 253, 255, 0.859);
+  background-image: linear-gradient(
+    145.025deg,
+    rgba(247, 252, 255, 0.57) 0%,
+    rgba(226, 239, 251, 0.44) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0px 10px 18px 0px rgba(52, 98, 139, 0.31);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  text-align: center;
+  transition: transform 0.24s var(--ease-brutal), box-shadow 0.24s ease, border-color 0.2s ease;
+}
+
+.figma-about-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffffff;
+  box-shadow: 0px 14px 26px 0px rgba(42, 94, 148, 0.36);
+}
+
+.figma-about-card-icon {
+  width: 62px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.figma-about-card-icon img {
+  display: block;
+  width: 62px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.figma-about-card h3 {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: clamp(19px, 1.623vw, 23px);
+  line-height: normal;
+  color: #101e2d;
+  white-space: nowrap;
+}
+
+.figma-about-card p {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: clamp(16.5px, 1.411vw, 20px);
+  line-height: 1.2;
+  color: #24313d;
+}
+
+.figma-about-card p span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   02 — WHY AGENTATHON (DARK CONSTELLATION GLASS)
+   ========================================================= */
+.astra-why {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(54px, 6.5vw, 84px) 0;
+  background:
+    radial-gradient(50% 60% at 85% 45%, rgba(47, 139, 255, 0.16), transparent 70%),
+    radial-gradient(35% 45% at 15% 80%, rgba(155, 116, 255, 0.12), transparent 70%),
+    #061020;
+  border-bottom: 1px solid rgba(110, 185, 255, 0.2);
+}
+
+.astra-why::before,
+.astra-domains::before,
+.astra-timeline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(160, 215, 255, 0.12) 1px, transparent 1.5px) 0 0 / 26px 26px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.astra-why-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr;
+  gap: clamp(24px, 3.2vw, 44px);
+  align-items: center;
+}
+
+.astra-why-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.astra-why-pillar {
+  background: rgba(15, 34, 68, 0.66);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 190, 255, 0.26);
+  border-radius: 16px;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  transition: transform 0.22s var(--ease-brutal), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.astra-why-pillar:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 14px 30px rgba(47, 139, 255, 0.22);
+}
+
+.astra-why-pillar-icon {
+  color: var(--cyan);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 10px rgba(88, 200, 255, 0.35));
+}
+
+.astra-why-pillar p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #EAF3FF;
+}
+
+/* =========================================================
+   03 — THE CHALLENGE (ICE FROST + YELLOW MECHA)
+   ========================================================= */
+.astra-challenge {
+  position: relative;
+  min-height: clamp(560px, 74svh, 760px);
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 7vw, 88px) 0;
+  overflow: hidden;
+  background-color: #EEF5FC;
+  color: #0D1B33;
+  border-bottom: 1px solid rgba(24, 72, 140, 0.14);
+}
+
+.astra-challenge-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 84% center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.astra-challenge-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #EEF5FC 0%,
+    rgba(238, 245, 252, 0.96) 38%,
+    rgba(238, 245, 252, 0.38) 54%,
+    rgba(238, 245, 252, 0.02) 72%
+  );
+  pointer-events: none;
+}
+
+.astra-challenge-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 630px;
+}
+
+.astra-challenge-h2 {
+  margin: 18px 0 0;
+  font-family: var(--font-display-comic);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(36px, 4.3vw, 60px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #0D1B33;
+}
+
+.astra-challenge-lead {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.48;
+  color: #2B4060;
+}
+
+.astra-challenge-lead strong {
+  display: block;
+  font-size: 17px;
+  color: #0D1B33;
+}
+
+.astra-checklist-card {
+  margin-top: 24px;
+  max-width: 470px;
+  background: rgba(249, 252, 255, 0.90);
+  backdrop-filter: blur(14px);
+  border: 1px solid #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 16px 38px rgba(20, 65, 135, 0.11);
+  padding: 6px 22px;
+}
+
+.astra-check-row {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(24, 72, 140, 0.10);
+  padding: 15px 4px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  color: #0D1B33;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.astra-check-row:last-child {
+  border-bottom: none;
+}
+
+.astra-check-row:hover,
+.astra-check-row.active {
+  color: #1668E3;
+  transform: translateX(3px);
+}
+
+.astra-check-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #1F7BF2;
+  background: rgba(47, 139, 255, 0.11);
+  border: 1px solid rgba(47, 139, 255, 0.34);
+  flex-shrink: 0;
+}
+
+.astra-check-row.active .astra-check-icon {
+  background: #2F8BFF;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(47, 139, 255, 0.4);
+}
+
+.astra-stage-detail {
+  margin-top: 14px;
+  max-width: 470px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(47, 139, 255, 0.25);
+  font-size: 13px;
+  color: #1A355B;
+}
+
+.astra-challenge-compare-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+/* =========================================================
+   04 — DOMAINS SECTION (6 FROSTED CYBER CARDS)
+   ========================================================= */
+.astra-domains {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  background:
+    radial-gradient(58% 65% at 72% 45%, rgba(47, 139, 255, 0.20), transparent 72%),
+    radial-gradient(45% 45% at 8% 15%, rgba(47, 139, 255, 0.10), transparent 68%),
+    #061020;
+  border-bottom: 1px solid rgba(110, 185, 255, 0.22);
+}
+
+.astra-domains-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.42fr) minmax(0, 1.58fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+}
+
+.astra-section-heading {
+  margin: 18px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 700;
+  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.astra-domains-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.astra-domain-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 38, 74, 0.72) 0%, rgba(10, 24, 48, 0.86) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(125, 195, 255, 0.30);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 310px;
+  padding: 18px 10px 8px;
+  text-align: left;
+  color: #FFFFFF;
+  box-shadow:
+    0 14px 32px rgba(3, 10, 24, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.24s var(--ease-brutal), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.astra-domain-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+  box-shadow: 0 20px 38px rgba(47, 139, 255, 0.28);
+}
+
+.astra-domain-num {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--coral);
+  margin-bottom: 6px;
+  padding-inline: 6px;
+}
+
+.astra-domain-name {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: #F4F8FF;
+  padding-inline: 6px;
+}
+
+.astra-domain-icon {
+  margin: 18px auto 16px;
+  color: #74D8FF;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 12px rgba(88, 200, 255, 0.45));
+}
+
+.astra-domain-photo {
+  position: relative;
+  height: 142px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(130, 195, 255, 0.22);
+}
+
+.astra-domain-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.45s var(--ease-brutal);
+}
+
+.astra-domain-card:hover .astra-domain-photo img {
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   07 — EVENT TIMELINE (4 PHASE GLASS CARDS + CONNECTORS)
+   ========================================================= */
+.astra-timeline {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  background:
+    radial-gradient(62% 60% at 68% 42%, rgba(47, 139, 255, 0.18), transparent 70%),
+    radial-gradient(40% 45% at 15% 80%, rgba(47, 139, 255, 0.12), transparent 65%),
+    #061020;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(110, 185, 255, 0.22);
+}
+
+.astra-timeline-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(275px, 0.44fr) minmax(0, 1.56fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+}
+
+.astra-timeline .astra-section-heading {
+  font-size: clamp(26px, 2.45vw, 36px);
+  line-height: 1.06;
+}
+
+.astra-stepper-svg {
+  margin-top: 28px;
+  width: 240px;
+  max-width: 100%;
+  display: block;
+}
+
+.astra-timeline-stage {
+  position: relative;
+}
+
+.astra-timeline-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.astra-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.astra-timeline-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 38, 74, 0.72) 0%, rgba(10, 22, 46, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(125, 195, 255, 0.30);
+  border-radius: 18px;
+  padding: 24px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 205px;
+  box-shadow:
+    0 16px 34px rgba(2, 8, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.24s var(--ease-brutal), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.astra-timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+
+.astra-timeline-card.is-milestone {
+  border-color: rgba(230, 138, 108, 0.56);
+  box-shadow:
+    0 16px 34px rgba(2, 8, 22, 0.45),
+    0 14px 28px -12px rgba(230, 138, 108, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.astra-phase-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6CC8FF;
+  margin-bottom: 10px;
+}
+
+.astra-timeline-card.is-milestone .astra-phase-tag {
+  color: var(--coral);
+}
+
+.astra-timeline-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.astra-date-chip {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(110, 145, 190, 0.22);
+  border: 1px solid rgba(160, 200, 240, 0.22);
+  font-size: 12px;
+  font-weight: 500;
+  color: #DCEBFF;
+}
+
+.astra-date-confirmed {
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.astra-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 14px;
+  margin-bottom: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(110, 155, 215, 0.24);
+  border: 1px solid rgba(175, 215, 255, 0.34);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  color: #EAF4FF;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.astra-card-action:hover {
+  background: rgba(47, 139, 255, 0.45);
+  border-color: var(--cyan);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1200px) {
+  .figma-nav-left {
+    width: auto;
+    min-width: auto;
+  }
+
+  .figma-nav-links,
+  .figma-nav-right .figma-login-btn,
+  .figma-nav-right .figma-nav-divider,
+  .figma-nav-right .figma-logo-astra {
+    display: none;
+  }
+
+  .figma-menu-btn {
+    display: inline-flex;
+  }
+
+  .figma-nav-right {
+    margin-left: auto;
+  }
+
+  .figma-nav.open .figma-nav-links {
+    display: flex;
+    position: fixed;
+    inset: 81px 0 0 0;
+    height: calc(100vh - 81px);
+    height: calc(100dvh - 81px);
+    z-index: 75;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: none;
+    margin: 0;
+    padding: 24px;
+    padding-inline: 24px;
+    background: rgba(10, 24, 44, 0.98);
+    font-family: 'Roboto', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 32px;
+    text-transform: uppercase;
+    overflow-y: auto;
+  }
+
+  .figma-nav.open .figma-mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 1120px) {
+  .astra-why-layout,
+  .astra-domains-layout,
+  .astra-timeline-layout,
+  .astra-challenge-compare-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .astra-domains-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .astra-timeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .astra-timeline-connectors {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .figma-about {
+    min-height: auto;
+    padding: 52px 32px 60px;
+  }
+
+  .figma-about-bg {
+    height: 100%;
+    object-position: 82% top;
+  }
+
+  .figma-about-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(245, 250, 255, 0.72) 0%,
+      rgba(242, 249, 255, 0.68) 54%,
+      rgba(242, 249, 255, 0.18) 84%
+    );
+  }
+
+  .figma-about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: 598px;
+    gap: 16px;
+    margin-left: 0;
+  }
+
+  .figma-about-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .figma-hero {
+    height: auto;
+    min-height: 760px;
+  }
+
+  .figma-hero-bg {
+    top: 0;
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .figma-hud-1,
+  .figma-hud-2 {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .astra-why-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figma-hero::before {
+    content: '';
+    position: absolute;
+    inset: 81px 0 0 0;
+    background: linear-gradient(90deg, rgba(10, 22, 42, 0.86) 0%, rgba(10, 22, 42, 0.45) 60%, transparent 100%);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .figma-optimus {
+    left: auto;
+    right: -60px;
+    transform: none;
+    width: 460px;
+    opacity: 0.85;
+  }
+
+  .figma-autobot-emblem {
+    display: none;
+  }
+
+  .astra-challenge-bg {
+    opacity: 0.34;
+    object-position: center;
+  }
+
+  .astra-challenge-scrim {
+    background: rgba(238, 245, 252, 0.78);
+  }
+}
+
+@media (max-width: 640px) {
+  .figma-nav-plate {
+    width: 225px;
+    height: 82px;
+  }
+
+  .figma-nav-plate img {
+    width: 100%;
+    height: 82px;
+  }
+
+  .figma-nav-left {
+    width: auto;
+    min-width: auto;
+  }
+
+  .figma-brand-wordmark {
+    font-size: 22px;
+  }
+
+  .figma-register-btn {
+    padding: 7px 13px;
+    font-size: 13px;
+  }
+
+  .figma-menu-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+
+  .figma-hero {
+    height: auto;
+    min-height: 760px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-bottom: 92px;
+  }
+
+  .figma-hero-copy {
+    margin-inline: 20px;
+    padding-top: 24px;
+    max-width: 100%;
+  }
+
+  .figma-optimus {
+    width: 390px;
+    right: -75px;
+    opacity: 0.55;
+  }
+
+  .figma-teamup-btn {
+    position: static;
+    margin-left: 20px;
+    margin-top: 22px;
+    width: 150px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .figma-about {
+    padding: 44px 20px 52px;
+  }
+
+  .figma-about-bg {
+    object-position: 76% top;
+    opacity: 0.4;
+  }
+
+  .figma-about-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(245, 250, 255, 0.88) 0%,
+      rgba(242, 249, 255, 0.8) 100%
+    );
+  }
+
+  .figma-about-pill {
+    font-size: 13.5px;
+    padding: 5px 14px;
+  }
+
+  .figma-about-h2-line1,
+  .figma-about-h2-line2,
+  .figma-about-h2-line3 {
+    white-space: normal;
+  }
+
+  .figma-about-sub {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .figma-about-sub span {
+    display: inline;
+  }
+
+  .figma-about-cards {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    gap: 14px;
+  }
+
+  .figma-about-card {
+    min-height: auto;
+    padding: 18px 16px;
+  }
+
+  .figma-about-card p span {
+    display: inline;
+    white-space: normal;
+  }
+
+  .astra-domains-grid,
+  .astra-timeline-grid,
+  .astra-why-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .astra-domains-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

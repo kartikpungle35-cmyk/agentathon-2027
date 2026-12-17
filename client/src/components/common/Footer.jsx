@@ -23,7 +23,7 @@ export default function Footer() {
         <div className="footer-top">
           <div>
             <BrandWordmark />
-            <p className="footer-tagline">Don't just use AI. Build Agents.</p>
+            <p className="footer-tagline">Don&apos;t just use AI. Build Agents.</p>
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
@@ -82,11 +82,11 @@ export default function Footer() {
       </div>
 
       <div className="footer-wordmark-band" aria-hidden="true">
-        <span style={{ color: 'var(--orange)', fontFamily: 'var(--font-mono)', paddingLeft: '14px', fontSize: '18px' }}>
+        <span style={{ color: 'var(--cyan)', fontFamily: 'var(--font-mono)', paddingLeft: '14px', fontSize: '18px' }}>
           +
         </span>
         <div className="footer-huge-text">AGENTATHON</div>
-        <span style={{ color: 'var(--orange)', fontFamily: 'var(--font-mono)', paddingRight: '14px', fontSize: '18px' }}>
+        <span style={{ color: 'var(--cyan)', fontFamily: 'var(--font-mono)', paddingRight: '14px', fontSize: '18px' }}>
           ↗
         </span>
       </div>

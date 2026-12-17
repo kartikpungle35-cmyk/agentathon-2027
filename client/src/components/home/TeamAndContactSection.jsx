@@ -40,11 +40,10 @@ export default function TeamAndContactSection() {
     <section className="section-black" id="contact" ref={revealRef} data-reveal="">
       <div className="container">
         <div className="split-band">
-          {/* 13 — ORGANIZING TEAM & SPONSORS */}
           <div className="split-half split-half-left" id="team">
-            <span className="eyebrow">13 — ORGANIZING TEAM</span>
-            <h2 className="section-title-display" style={{ color: 'var(--paper)' }}>
-              ORGANIZING COMMITTEE.
+            <span className="eyebrow">ORGANIZING TEAM</span>
+            <h2 className="section-title-display" style={{ color: '#FFFFFF' }}>
+              ORGANIZING <span className="astra-blue-grad">COMMITTEE.</span>
             </h2>
 
             <div className="team-grid">
@@ -65,22 +64,22 @@ export default function TeamAndContactSection() {
               style={{
                 marginTop: '16px',
                 padding: '14px 16px',
+                borderRadius: '14px',
                 border: '1px solid var(--line-dark)',
-                backgroundColor: 'var(--black-surface)'
+                backgroundColor: 'rgba(15, 34, 68, 0.64)'
               }}
             >
-              <div className="font-mono" style={{ fontSize: '11px', color: 'var(--orange)', marginBottom: '6px' }}>
+              <div className="font-mono" style={{ fontSize: '11px', color: 'var(--cyan)', marginBottom: '6px' }}>
                 SPONSORS &amp; PARTNERS
               </div>
               <span className="placeholder-tag">{settings.sponsorsNote}</span>
             </div>
           </div>
 
-          {/* 14 — CONTACT */}
           <div className="split-half split-half-right">
-            <span className="eyebrow">14 — CONTACT</span>
-            <h2 className="section-title-display" style={{ color: 'var(--paper)' }}>
-              REACH THE ORGANIZERS.
+            <span className="eyebrow">CONTACT</span>
+            <h2 className="section-title-display" style={{ color: '#FFFFFF' }}>
+              REACH THE <span className="astra-blue-grad">ORGANIZERS.</span>
             </h2>
 
             <form className="contact-form" onSubmit={handleSubmit}>

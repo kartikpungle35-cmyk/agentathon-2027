@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { FAQ_ITEMS } from '../../config/eventConfig';
 import { useReveal } from '../../hooks/useReveal';
-import { assetUrl } from '../../utils/assetPath';
 
 export default function CtaAndFaqSection() {
   const [faqVisible, setFaqVisible] = useState(true);
@@ -20,16 +19,21 @@ export default function CtaAndFaqSection() {
 
   return (
     <section id="faq" ref={revealRef} data-reveal="">
-      {/* Exact Mockup Penultimate Split: Signal Orange CTA (Left) + Warm Paper FAQ Card (Right) */}
+      {/* Cyber Blue-Violet Gradient CTA (Left) + Ice Frost FAQ Card (Right) */}
       <div className="cta-faq-split">
         <div className="cta-orange-panel">
-          <div
-            className="cta-orange-bg"
-            style={{ backgroundImage: `url(${assetUrl('brutalist-architecture.jpg')})` }}
-            aria-hidden="true"
-          />
+          <div className="cta-orange-bg" aria-hidden="true" />
           <div className="cta-orange-copy">
-            <span className="eyebrow eyebrow-dark">11 — READY TO BUILD?</span>
+            <span
+              className="eyebrow"
+              style={{
+                background: 'rgba(255,255,255,0.18)',
+                borderColor: 'rgba(255,255,255,0.45)',
+                color: '#FFFFFF'
+              }}
+            >
+              READY TO BUILD?
+            </span>
             <h2 className="cta-orange-headline">
               STOP EXPERIMENTING WITH PROMPTS.
               <br />
@@ -57,20 +61,29 @@ export default function CtaAndFaqSection() {
           >
             <path
               d="M25 40C25 20 40 10 58 10C78 10 92 22 92 41C92 58 76 66 64 75C58 79 56 85 56 95H42C42 79 47 71 57 63C68 54 76 50 76 40C76 29 68 23 57 23C46 23 40 30 40 40H25ZM41 110H58V128H41V110Z"
-              stroke="#111111"
+              stroke="#1A62E8"
               strokeWidth="2.5"
             />
           </svg>
 
-          <span className="eyebrow">12 — FAQ</span>
-          <h2 className="section-title-display" style={{ fontSize: 'clamp(26px, 2.5vw, 34px)', marginBottom: '10px' }}>
+          <span
+            className="eyebrow"
+            style={{
+              background: 'rgba(255,255,255,0.88)',
+              borderColor: 'rgba(24, 72, 140, 0.2)',
+              color: '#123668'
+            }}
+          >
+            FAQ
+          </span>
+          <h2 className="section-title-display" style={{ fontSize: 'clamp(26px, 2.5vw, 34px)', marginBottom: '10px', color: '#0D1B33' }}>
             HAVE QUESTIONS?
           </h2>
-          <p style={{ fontSize: '13.5px', color: '#2c2b28', margin: '0 0 18px', maxWidth: '280px' }}>
+          <p style={{ fontSize: '13.5px', color: '#344B6C', margin: '0 0 18px', maxWidth: '280px' }}>
             Find answers to common queries about AGENTATHON.
           </p>
           <div>
-            <button type="button" className="inline-action-link" onClick={handleViewFaq}>
+            <button type="button" className="inline-action-link" style={{ color: '#1668E3' }} onClick={handleViewFaq}>
               {faqVisible ? 'Browse Answers ↓' : 'View FAQ →'}
             </button>
           </div>
